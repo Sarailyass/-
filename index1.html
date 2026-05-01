@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LuxeDrive – Luxury Cars</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#0b0b0b;
+    color:white;
+    scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:10;
+    background:rgba(11,11,11,0.9);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#c9a74b;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:40px;
+}
+
+nav ul li{
+    cursor:pointer;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li:hover{
+    color:#c9a74b;
+}
+
+/* HERO */
+.hero{
+    width:100%;
+    height:100vh;
+    background:linear-gradient(to right, rgba(0,0,0,0.9), rgba(0,0,0,0.2)), 
+    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:0 8%;
+}
+
+.hero-content{
+    max-width:600px;
+    animation:fadeIn 1.5s ease;
+}
+
+.hero-content h1{
+    font-size:60px;
+    font-weight:700;
+    line-height:1.1;
+}
+
+.hero-content span{
+    color:#c9a74b;
+}
+
+.hero-content p{
+    margin:25px 0;
+    font-size:18px;
+    color:#ddd;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+}
+
+.btn{
+    padding:14px 34px;
+    border-radius:40px;
+    border:none;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.btn-primary{
+    background:#c9a74b;
+    color:black;
+}
+
+.btn-primary:hover{
+    background:white;
+}
+
+.btn-secondary{
+    background:transparent;
+    color:white;
+    border:2px solid #c9a74b;
+}
+
+.btn-secondary:hover{
+    background:#c9a74b;
+    color:black;
+}
+
+/* CARS */
+.cars{
+    padding:80px 8%;
+    background:#0b0b0b;
+    text-align:center;
+}
+
+.cars h2{
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+.cars span{
+    color:#c9a74b;
+}
+
+.car-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:30px;
+}
+
+.car-card{
+    background:#111;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(201,167,75,0.2);
+    transition:0.4s;
+}
+
+.car-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(201,167,75,0.5);
+}
+
+.car-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.car-card h3{
+    margin:15px 0 5px;
+    font-size:22px;
+}
+
+.car-card p{
+    color:#aaa;
+    font-size:14px;
+}
+
+.car-card span{
+    display:block;
+    margin:10px 0;
+    font-size:20px;
+    color:#c9a74b;
+}
+
+.car-card button{
+    margin-bottom:20px;
+    padding:10px 25px;
+    border:none;
+    border-radius:30px;
+    background:#c9a74b;
+    color:black;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.car-card button:hover{
+    background:white;
+}
+
+/* MODAL STYLES */
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+    opacity:0;
+    transition:opacity 0.3s ease;
+}
+
+.modal.show{
+    display:flex;
+    opacity:1;
+}
+
+.modal-content{
+    background:#111;
+    padding:40px;
+    border-radius:20px;
+    max-width:500px;
+    width:90%;
+    text-align:center;
+    position:relative;
+    transform:translateY(-50px);
+    transition:transform 0.3s ease;
+}
+
+.modal.show .modal-content{
+    transform:translateY(0);
+}
+
+.modal-content h2{
+    margin-bottom:20px;
+    color:#c9a74b;
+}
+
+.modal-content input, .modal-content textarea, .modal-content select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    background:#222;
+    color:white;
+}
+
+.modal-content button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#c9a74b;
+    color:black;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.modal-content button:hover{
+    background:white;
+}
+
+.modal-close{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    color:#c9a74b;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .hero-content h1{
+        font-size:40px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">LuxeDrive</div>
+    <ul>
+        <li data-scroll="hero">Home</li>
+        <li data-scroll="cars">Cars</li>
+        <li id="aboutBtn">About</li>
+        <li id="contactBtn">Contact</li>
+        <li id="loginBtn">Login</li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <h1>Drive the <span>Future</span><br> Feel the <span>Luxury</span></h1>
+        <p>Experience the ultimate blend of power, technology, and elegance with LuxeDrive’s premium automobiles.</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary" id="bookTestDriveHero">Book Test Drive</button>
+            <button class="btn btn-secondary">Explore Cars</button>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED CARS -->
+<section class="cars" id="cars">
+  <h2>Our <span>Luxury</span> Collection</h2>
+  <div class="car-grid">
+
+    <!-- ROW 1 -->
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80">
+      <h3>LuxeDrive X9</h3>
+      <p>Hybrid luxury SUV</p>
+      <span>PKR 8.2 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80">
+      <h3>LuxeDrive GT</h3>
+      <p>High-performance sports car</p>
+      <span>PKR 9.5 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80">
+      <h3>LuxeDrive Elite</h3>
+      <p>Executive luxury sedan</p>
+      <span>PKR 10.8 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80">
+      <h3>LuxeDrive Phantom</h3>
+      <p>Ultra-luxury flagship</p>
+      <span>PKR 15.0 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1614200179396-2bdb77ebf81b?auto=format&fit=crop&w=800&q=80" alt="Red luxury sports car">
+      <h3>LuxeDrive Volt</h3>
+      <p>Electric performance edition</p>
+      <span>PKR 7.9 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" alt="Blue luxury coupe">
+      <h3>LuxeDrive Royale</h3>
+      <p>Luxury coupe</p>
+      <span>PKR 11.2 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=800&q=80" alt="Black sport performance sedan">
+      <h3>LuxeDrive Turbo</h3>
+      <p>Sport performance sedan</p>
+      <span>PKR 8.9 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1601929862217-f1bf94503333?auto=format&fit=crop&w=800&q=80" alt="Black sport performance sedan">
+      <h3>LuxeDrive Prime</h3>
+      <p>Luxury touring sedan</p>
+      <span>PKR 9.8 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1576523002176-020ee12eefe3?auto=format&fit=crop&w=800&q=80" alt="Luxury off-road jeep">
+      <h3>LuxeDrive Ranger</h3>
+      <p>Luxury off-road jeep</p>
+      <span>PKR 7.5 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1616453181857-bc79ef9d66c6?auto=format&fit=crop&w=800&q=80" alt="All-terrain luxury SUV">
+      <h3>LuxeDrive Terra</h3>
+      <p>All-terrain luxury SUV</p>
+      <span>PKR 8.7 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1506015391300-4802dc74de2e?auto=format&fit=crop&w=800&q=80" alt="Powerful luxury jeep">
+      <h3>LuxeDrive Storm</h3>
+      <p>Powerful luxury jeep</p>
+      <span>PKR 9.2 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+    <div class="car-card">
+      <img src="https://images.unsplash.com/photo-1609608934434-0f67a376da2a?auto=format&fit=crop&w=800&q=80" alt="Premium adventure SUV">
+      <h3>LuxeDrive Atlas</h3>
+      <p>Premium adventure SUV</p>
+      <span>PKR 10.0 Crore</span>
+      <button class="view-details">View Details</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT MODAL -->
+<div class="modal" id="aboutModal">
+  <div class="modal-content">
+    <span class="modal-close" id="closeAbout">&times;</span>
+    <h2>About LuxeDrive</h2>
+    <p>LuxeDrive is the epitome of luxury and performance. Our cars are engineered with precision, elegance, and power to provide an unmatched driving experience.</p>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="modal" id="contactModal">
+  <div class="modal-content">
+    <span class="modal-close" id="closeContact">&times;</span>
+    <h2>Contact Us</h2>
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Message" rows="4"></textarea>
+    <button>Send Message</button>
+  </div>
+</div>
+
+<!-- LOGIN / SIGNUP MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <span class="modal-close" id="closeLogin">&times;</span>
+    <h2>Login / Signup</h2>
+    <input type="text" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button>Login</button>
+    <p style="margin-top:10px; color:#aaa;">Don't have an account? <span style="color:#c9a74b; cursor:pointer;" id="signupSwitch">Sign Up</span></p>
+  </div>
+</div>
+
+<!-- CAR DETAIL MODAL -->
+<div class="modal" id="carModal">
+  <div class="modal-content">
+    <span class="modal-close" id="closeCarModal">&times;</span>
+    <h2 id="carTitle">Car Name</h2>
+    <img id="carImage" src="" alt="Car Image" style="width:100%; border-radius:15px; margin-bottom:15px;">
+    <p id="carDesc">Car description</p>
+    <span id="carPrice">PKR 0.0 Crore</span>
+    <button id="bookTestDriveBtn">Book Test Drive</button>
+  </div>
+</div>
+
+<!-- TEST DRIVE MODAL -->
+<div class="modal" id="testDriveModal">
+  <div class="modal-content">
+    <span class="modal-close" id="closeTestDrive">&times;</span>
+    <h2>Book a Test Drive</h2>
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email">
+    <input type="tel" placeholder="Phone Number">
+    <select>
+      <option>Select Car</option>
+      <option>LuxeDrive X9</option>
+      <option>LuxeDrive GT</option>
+      <option>LuxeDrive Elite</option>
+      <option>LuxeDrive Phantom</option>
+      <option>LuxeDrive Volt</option>
+      <option>LuxeDrive Royale</option>
+      <option>LuxeDrive Turbo</option>
+      <option>LuxeDrive Prime</option>
+      <option>LuxeDrive Ranger</option>
+      <option>LuxeDrive Terra</option>
+      <option>LuxeDrive Storm</option>
+      <option>LuxeDrive Atlas</option>
+    </select>
+    <button>Submit</button>
+  </div>
+</div>
+
+<script>
+// NAVBAR & HERO BUTTONS SCROLL
+document.querySelectorAll('[data-scroll]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+        const targetId = btn.getAttribute('data-scroll');
+        document.getElementById(targetId).scrollIntoView({behavior:'smooth'});
+    });
+});
+
+// MODAL OPEN/CLOSE FUNCTIONS
+function openModal(modal){ modal.classList.add('show'); }
+function closeModal(modal){ modal.classList.remove('show'); }
+
+// LOGIN MODAL
+const loginBtn = document.getElementById('loginBtn');
+const loginModal = document.getElementById('loginModal');
+const closeLogin = document.getElementById('closeLogin');
+loginBtn.addEventListener('click', ()=>openModal(loginModal));
+closeLogin.addEventListener('click', ()=>closeModal(loginModal));
+
+// ABOUT MODAL
+const aboutBtn = document.getElementById('aboutBtn');
+const aboutModal = document.getElementById('aboutModal');
+const closeAbout = document.getElementById('closeAbout');
+aboutBtn.addEventListener('click', ()=>openModal(aboutModal));
+closeAbout.addEventListener('click', ()=>closeModal(aboutModal));
+
+// CONTACT MODAL
+const contactBtn = document.getElementById('contactBtn');
+const contactModal = document.getElementById('contactModal');
+const closeContact = document.getElementById('closeContact');
+contactBtn.addEventListener('click', ()=>openModal(contactModal));
+closeContact.addEventListener('click', ()=>closeModal(contactModal));
+
+// HERO BUTTONS
+const bookHeroBtn = document.getElementById('bookTestDriveHero');
+const exploreCarsBtn = document.querySelector('.btn-secondary'); // Hero "Explore Cars"
+bookHeroBtn.addEventListener('click', ()=>openModal(testDriveModal));
+exploreCarsBtn.addEventListener('click', ()=>document.getElementById('cars').scrollIntoView({behavior:'smooth'}));
+
+// CAR DETAIL MODAL
+const carButtons = document.querySelectorAll('.view-details');
+const carModal = document.getElementById('carModal');
+const closeCarModal = document.getElementById('closeCarModal');
+const carTitle = document.getElementById('carTitle');
+const carImage = document.getElementById('carImage');
+const carDesc = document.getElementById('carDesc');
+const carPrice = document.getElementById('carPrice');
+
+carButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+        const card = btn.parentElement;
+        carTitle.textContent = card.querySelector('h3').textContent;
+        carDesc.textContent = card.querySelector('p').textContent;
+        carPrice.textContent = card.querySelector('span').textContent;
+        carImage.src = card.querySelector('img').src;
+        openModal(carModal);
+    });
+});
+closeCarModal.addEventListener('click', ()=>closeModal(carModal));
+
+// TEST DRIVE MODAL
+const testDriveModal = document.getElementById('testDriveModal');
+const closeTestDrive = document.getElementById('closeTestDrive');
+const bookTestDriveBtn = document.getElementById('bookTestDriveBtn'); // From Car Detail modal
+
+bookTestDriveBtn.addEventListener('click', ()=>openModal(testDriveModal));
+closeTestDrive.addEventListener('click', ()=>closeModal(testDriveModal));
+
+// CLOSE MODAL BY CLICKING OUTSIDE
+document.querySelectorAll('.modal').forEach(modal=>{
+    modal.addEventListener('click', e=>{
+        if(e.target === modal){ closeModal(modal); }
+    });
+});
+</script>
+
+
+</body>
+</html>
